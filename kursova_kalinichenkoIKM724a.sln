@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Co2Monitor.Domain", "Co2Monitor.Domain\Co2Monitor.Domain.csproj", "{89758286-9245-44EB-BDFB-FAABA998DD11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Co2Monitor.Shared", "Co2Monitor.Shared\Co2Monitor.Shared.csproj", "{6ABA0099-CF88-413B-90AB-A39773151E63}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Co2Monitor.Application", "Co2Monitor.Application\Co2Monitor.Application.csproj", "{E041FCAD-2471-43D4-810B-0A7633216516}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Co2Monitor.Infrastructure", "Co2Monitor.Infrastructure\Co2Monitor.Infrastructure.csproj", "{5B1F7153-7CC5-40F1-8972-9A20BFFFFEB1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Co2Monitor.WebApi", "Co2Monitor.WebApi\Co2Monitor.WebApi.csproj", "{D5A840F0-3518-4660-8DA3-9C94F5446D4C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Co2Monitor.Client", "Co2Monitor.Client\Co2Monitor.Client.csproj", "{909889BA-A602-48E2-B949-B45CECC1FD77}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Co2Monitor.Tests", "Co2Monitor.Tests\Co2Monitor.Tests.csproj", "{ED17EAA1-1C0F-4FD8-A94E-65008895BBF0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89758286-9245-44EB-BDFB-FAABA998DD11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89758286-9245-44EB-BDFB-FAABA998DD11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89758286-9245-44EB-BDFB-FAABA998DD11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89758286-9245-44EB-BDFB-FAABA998DD11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6ABA0099-CF88-413B-90AB-A39773151E63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6ABA0099-CF88-413B-90AB-A39773151E63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6ABA0099-CF88-413B-90AB-A39773151E63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6ABA0099-CF88-413B-90AB-A39773151E63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E041FCAD-2471-43D4-810B-0A7633216516}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E041FCAD-2471-43D4-810B-0A7633216516}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E041FCAD-2471-43D4-810B-0A7633216516}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E041FCAD-2471-43D4-810B-0A7633216516}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B1F7153-7CC5-40F1-8972-9A20BFFFFEB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B1F7153-7CC5-40F1-8972-9A20BFFFFEB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B1F7153-7CC5-40F1-8972-9A20BFFFFEB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B1F7153-7CC5-40F1-8972-9A20BFFFFEB1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D5A840F0-3518-4660-8DA3-9C94F5446D4C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5A840F0-3518-4660-8DA3-9C94F5446D4C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5A840F0-3518-4660-8DA3-9C94F5446D4C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5A840F0-3518-4660-8DA3-9C94F5446D4C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{909889BA-A602-48E2-B949-B45CECC1FD77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{909889BA-A602-48E2-B949-B45CECC1FD77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{909889BA-A602-48E2-B949-B45CECC1FD77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{909889BA-A602-48E2-B949-B45CECC1FD77}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED17EAA1-1C0F-4FD8-A94E-65008895BBF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED17EAA1-1C0F-4FD8-A94E-65008895BBF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED17EAA1-1C0F-4FD8-A94E-65008895BBF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED17EAA1-1C0F-4FD8-A94E-65008895BBF0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {39944714-55DA-4F29-8CE5-BC24DC8AF77D}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,109 @@
+﻿@page "/history"
+@inject ApiClient Api
+
+<h2>Історія розрахунків</h2>
+
+<div class="card">
+    <div class="row">
+        <div>
+            <label>Приміщення</label>
+            <select @bind="roomId">
+                <option value="0">Усі</option>
+                @foreach (var r in rooms)
+                {
+                    <option value="@r.Id">@r.Name</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Категорія</label>
+            <select @bind="levelValue">
+                <option value="-1">Усі</option>
+                <option value="0">Нормально</option>
+                <option value="1">Провітрити</option>
+                <option value="2">Небезпечно</option>
+            </select>
+        </div>
+        <div><label>Від</label><input type="date" @bind="from" /></div>
+        <div><label>До</label><input type="date" @bind="to" /></div>
+    </div>
+    <button @onclick="LoadAsync">Застосувати фільтр</button>
+    @if (error is not null)
+    {
+        <p class="error">@error</p>
+    }
+</div>
+
+@if (items.Count > 0)
+{
+    <div class="card">
+        <h3>Динаміка CO₂ (останні записи, зліва — старіші)</h3>
+        <div class="chart">
+            @foreach (var m in chartItems)
+            {
+                <div class="bar @LevelUi.Css(m.Level)" style="height:@(Height(m.Ppm))%"
+                     title="@($"{m.Ppm} ppm, {m.MeasuredAt.ToLocalTime():dd.MM.yyyy HH:mm}")"></div>
+            }
+        </div>
+    </div>
+}
+
+<div class="card">
+    <table>
+        <thead><tr><th>Дата</th><th>Приміщення</th><th>ppm</th><th>Категорія</th><th>Рекомендація</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var m in items)
+            {
+                <tr>
+                    <td>@m.MeasuredAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@m.RoomName</td>
+                    <td>@m.Ppm</td>
+                    <td><span class="badge @LevelUi.Css(m.Level)">@LevelUi.Label(m.Level)</span></td>
+                    <td>@m.Recommendation</td>
+                    <td><button class="danger" @onclick="() => DeleteAsync(m.Id)">Видалити</button></td>
+                </tr>
+            }
+            @if (items.Count == 0)
+            {
+                <tr><td colspan="6">Записів немає.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private List<MeasurementDto> items = new();
+    private List<RoomDto> rooms = new();
+    private int roomId;
+    private int levelValue = -1;
+    private DateTime? from, to;
+    private string? error;
+
+    private IEnumerable<MeasurementDto> chartItems => items.OrderBy(i => i.MeasuredAt).TakeLast(30);
+    private int Height(int ppm) => Math.Clamp(ppm / 40, 3, 100);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { rooms = await Api.GetRoomsAsync(); } catch (Exception ex) { error = ex.Message; }
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        error = null;
+        try
+        {
+            items = await Api.GetHistoryAsync(
+                roomId == 0 ? null : roomId,
+                levelValue < 0 ? null : (Co2Level)levelValue,
+                from, to?.AddDays(1).AddSeconds(-1));
+        }
+        catch (Exception ex) { error = ex.Message; }
+    }
+
+    private async Task DeleteAsync(int id)
+    {
+        try { await Api.DeleteMeasurementAsync(id); await LoadAsync(); }
+        catch (Exception ex) { error = ex.Message; }
+    }
+}

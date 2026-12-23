@@ -1,0 +1,55 @@
+﻿@page "/"
+@inject ApiClient Api
+
+<h2>Розрахунок за показником CO₂-сенсора</h2>
+
+<div class="card">
+    <EditForm Model="model" OnValidSubmit="SubmitAsync">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <label>Приміщення</label>
+        <InputSelect @bind-Value="model.RoomId">
+            <option value="0">— оберіть —</option>
+            @foreach (var r in rooms)
+            {
+                <option value="@r.Id">@r.Name</option>
+            }
+        </InputSelect>
+        <label>CO₂, ppm</label>
+        <InputNumber @bind-Value="model.Ppm" />
+        <button type="submit">Розрахувати</button>
+    </EditForm>
+    @if (error is not null)
+    {
+        <p class="error">@error</p>
+    }
+</div>
+
+@if (result is not null)
+{
+    <div class="card result @LevelUi.Css(result.Level)">
+        <span class="badge @LevelUi.Css(result.Level)">@LevelUi.Label(result.Level)</span>
+        <h3>@result.Ppm ppm — @result.RoomName</h3>
+        <p>@result.Recommendation</p>
+    </div>
+}
+
+@code {
+    private readonly CreateMeasurementDto model = new();
+    private List<RoomDto> rooms = new();
+    private MeasurementDto? result;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { rooms = await Api.GetRoomsAsync(); }
+        catch (Exception ex) { error = $"Не вдалося завантажити приміщення: {ex.Message}"; }
+    }
+
+    private async Task SubmitAsync()
+    {
+        error = null;
+        try { result = await Api.CalculateAsync(model); }
+        catch (Exception ex) { error = ex.Message; result = null; }
+    }
+}

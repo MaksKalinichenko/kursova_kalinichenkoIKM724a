@@ -1,0 +1,89 @@
+﻿@page "/rooms"
+@inject ApiClient Api
+
+<h2>Приміщення та пороги CO₂</h2>
+
+<div class="card">
+    <h3>@(editId is null ? "Нове приміщення" : "Редагування")</h3>
+    <EditForm Model="form" OnValidSubmit="SaveAsync">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <label>Назва</label><InputText @bind-Value="form.Name" />
+        <label>Опис</label><InputText @bind-Value="form.Description" />
+        <div class="row">
+            <div><label>Поріг «провітрити», ppm</label><InputNumber @bind-Value="form.VentilateThresholdPpm" /></div>
+            <div><label>Поріг «небезпечно», ppm</label><InputNumber @bind-Value="form.DangerThresholdPpm" /></div>
+        </div>
+        <button type="submit">Зберегти</button>
+        @if (editId is not null)
+        {
+            <button type="button" class="secondary" @onclick="Reset">Скасувати</button>
+        }
+    </EditForm>
+    @if (error is not null)
+    {
+        <p class="error">@error</p>
+    }
+</div>
+
+<div class="card">
+    <table>
+        <thead><tr><th>Назва</th><th>Опис</th><th>Провітрити &gt;</th><th>Небезпечно ≥</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var r in rooms)
+            {
+                <tr>
+                    <td>@r.Name</td>
+                    <td>@r.Description</td>
+                    <td>@r.VentilateThresholdPpm</td>
+                    <td>@r.DangerThresholdPpm</td>
+                    <td>
+                        <button class="secondary" @onclick="() => Edit(r)">Змінити</button>
+                        <button class="danger" @onclick="() => DeleteAsync(r.Id)">Видалити</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private List<RoomDto> rooms = new();
+    private RoomEditDto form = new();
+    private int? editId;
+    private string? error;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        try { rooms = await Api.GetRoomsAsync(); } catch (Exception ex) { error = ex.Message; }
+    }
+
+    private void Edit(RoomDto r)
+    {
+        editId = r.Id;
+        form = new RoomEditDto
+            {
+                Name = r.Name,
+                Description = r.Description,
+                VentilateThresholdPpm = r.VentilateThresholdPpm,
+                DangerThresholdPpm = r.DangerThresholdPpm
+            };
+    }
+
+    private void Reset() { editId = null; form = new(); error = null; }
+
+    private async Task SaveAsync()
+    {
+        error = null;
+        try { await Api.SaveRoomAsync(editId, form); Reset(); await LoadAsync(); }
+        catch (Exception ex) { error = ex.Message; }
+    }
+
+    private async Task DeleteAsync(int id)
+    {
+        try { await Api.DeleteRoomAsync(id); await LoadAsync(); }
+        catch (Exception ex) { error = ex.Message; }
+    }
+}
